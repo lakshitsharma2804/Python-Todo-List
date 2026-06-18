@@ -1,0 +1,28 @@
+tasks = []
+while True:
+    user = input("add/show/count/clear/quit/remove = ")
+    if user == "add":
+        task_to_add = input("what do you want to add?")
+        tasks.append(task_to_add)
+    elif user == "remove":
+        task_to_remove = input("what do you want to remove?")
+        if task_to_remove in tasks:
+            tasks.remove(task_to_remove)
+            print("Task is removed")
+        else:
+            print("Task not found")
+    elif user == "show":
+        if len(tasks) == 0:
+            print("No task available")
+        for task in tasks:
+            print("-", task)
+    elif user == "count":
+        print("Total Tasks: ", len(tasks))
+    elif user == "clear":
+        tasks.clear()
+        print("All tasks are removed")
+    elif user == "quit":
+        print("goodbye!")
+        break
+    else:
+        print("Invalid Command")
